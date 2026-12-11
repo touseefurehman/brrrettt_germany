@@ -40,6 +40,7 @@ export default async function AdminLeads({ searchParams }: { searchParams: Promi
       <h1>Leads</h1>
       <p>
         <Link href="/admin/scores">Scores</Link> · <Link href="/admin/outbound">Outbound-Liste</Link> ·{" "}
+        <Link href="/admin/market-intelligence">Market Intelligence</Link> ·{" "}
         <a href={`/admin/leads/export${qs ? `?${qs}` : ""}`}>CSV-Export</a>
       </p>
       <p className="muted-note">

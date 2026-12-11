@@ -25,7 +25,7 @@ export default async function Outbound({ searchParams }: { searchParams: Promise
   return (
     <main className="section page-width">
       <h1>Outbound-Liste</h1>
-      <p><Link href="/admin/leads">Leads</Link> · <Link href="/admin/scores">Scores</Link></p>
+      <p><Link href="/admin/leads">Leads</Link> · <Link href="/admin/scores">Scores</Link> · <Link href="/admin/market-intelligence">Market Intelligence</Link></p>
       <p>
         <strong>Kein automatischer E-Mail-Versand.</strong> Der Import erzeugt nur Befundseiten und Links für den manuellen Versand per Brief oder
         LinkedIn-Nachricht (keine Werbe-E-Mails ohne Einwilligung, UWG § 7).

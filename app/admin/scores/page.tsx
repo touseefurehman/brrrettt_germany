@@ -31,7 +31,7 @@ export default async function Scores() {
   return (
     <main className="section page-width">
       <h1>Scores je Cluster</h1>
-      <p><Link href="/admin/leads">Leads</Link> · <Link href="/admin/outbound">Outbound-Liste</Link></p>
+      <p><Link href="/admin/leads">Leads</Link> · <Link href="/admin/outbound">Outbound-Liste</Link> · <Link href="/admin/market-intelligence">Market Intelligence</Link></p>
       <p className="muted-note">
         Nur gemessene oder protokollierte Werte. „{NOT_COLLECTED}“ heißt: Die Messdatei enthält die dafür nötigen Einzelantworten nicht.
         {leadError && ` Lead-Speicher nicht erreichbar (${leadError}); Anfragen und Funnel fehlen.`}

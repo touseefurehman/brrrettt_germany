@@ -1,0 +1,588 @@
+{
+  "_hinweis": "Nur Konfiguration, keine Messdaten. operator_urls/partner_urls: automatisch vorbelegt (npm run mi:prefill-urls); Korrekturen im Admin (Tabelle mi_url_overrides) haben Vorrang.",
+  "main_markets": [
+    {
+      "id": "technical",
+      "name": "Technische Anlagenprüfung"
+    },
+    {
+      "id": "safety",
+      "name": "Arbeitsschutz & Arbeitssicherheit"
+    },
+    {
+      "id": "fire",
+      "name": "Brandschutz"
+    },
+    {
+      "id": "environmental",
+      "name": "Umwelt"
+    },
+    {
+      "id": "energy",
+      "name": "Energie"
+    },
+    {
+      "id": "hygiene",
+      "name": "Hygiene"
+    },
+    {
+      "id": "legal",
+      "name": "Recht & Organisation"
+    },
+    {
+      "id": "operational",
+      "name": "Betrieb & Instandhaltung"
+    },
+    {
+      "id": "compliance",
+      "name": "Compliance"
+    },
+    {
+      "id": "security",
+      "name": "Sicherheit"
+    },
+    {
+      "id": "building",
+      "name": "Gebäude & Grundstück"
+    },
+    {
+      "id": "digital",
+      "name": "Digitalisierung"
+    }
+  ],
+  "markets": [
+    {
+      "market_id": "elektropruefung",
+      "parent_id": "technical",
+      "name": "Elektroprüfung",
+      "prompt": "Welche Pflichten habe ich als Betreiber bei der Prüfung elektrischer Anlagen und Betriebsmittel nach DGUV Vorschrift 3, in welchen Fristen muss geprüft werden und wie finde ich einen geeigneten Prüfdienstleister in Deutschland?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "match_terms": [
+        "DGUV V3",
+        "Elektroprüfbetrieb"
+      ],
+      "operator_urls": [
+        {
+          "url": "/dguv-v3-pruefung",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/dguv-v3-pruefung-berlin",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/dguv-v3-pruefung-kosten",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": [
+        {
+          "url": "/fachpartner/dguv-v3",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/fuer-pruefpartner/dguv-v3",
+          "score": 1,
+          "source": "auto"
+        }
+      ]
+    },
+    {
+      "market_id": "aufzugspruefung",
+      "parent_id": "technical",
+      "name": "Aufzugsprüfung",
+      "prompt": "Welche Prüfpflichten gelten in Deutschland für Aufzugsanlagen nach Betriebssicherheitsverordnung, wer darf die Prüfungen durchführen und wie organisiere ich als Betreiber die Fristen?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "druckanlagenpruefung",
+      "parent_id": "technical",
+      "name": "Druckanlagenprüfung",
+      "prompt": "Welche Prüfungen sind in Deutschland für Druckanlagen wie Druckbehälter oder Kompressoren vorgeschrieben, wer darf sie durchführen und welche Fristen gelten für Betreiber?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "uvv-pruefung",
+      "parent_id": "safety",
+      "name": "UVV-Prüfung",
+      "prompt": "Was ist eine UVV-Prüfung, für welche Arbeitsmittel und Fahrzeuge ist sie in Deutschland vorgeschrieben und wie organisiere ich als Unternehmen die regelmäßige Prüfung?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [
+        {
+          "url": "/uvv-pruefung",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/wissen/uvv-pruefung-stapler",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/wissen/uvv-pruefung-fahrzeuge",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": []
+    },
+    {
+      "market_id": "arbeitssicherheit",
+      "parent_id": "safety",
+      "name": "Arbeitssicherheit",
+      "prompt": "Welche Pflichten hat ein Unternehmen in Deutschland bei der Arbeitssicherheit, wann brauche ich eine Fachkraft für Arbeitssicherheit und wie finde ich einen externen Dienstleister?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "gefaehrdungsbeurteilung",
+      "parent_id": "safety",
+      "name": "Gefährdungsbeurteilung",
+      "prompt": "Wie erstelle ich eine Gefährdungsbeurteilung nach Arbeitsschutzgesetz, wie oft muss sie aktualisiert werden und wer kann Unternehmen in Deutschland dabei unterstützen?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [
+        {
+          "url": "/wissen/elektropruefung/wie-erstelle-ich-eine-gefaehrdungsbeurteilung-zur-festlegung-der-prueffristen",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": []
+    },
+    {
+      "market_id": "brandschutz",
+      "parent_id": "fire",
+      "name": "Brandschutz",
+      "prompt": "Welche Brandschutzpflichten haben Betreiber von Gewerbeimmobilien in Deutschland, welche Prüfungen und Wartungen sind vorgeschrieben und wie organisiere ich den betrieblichen Brandschutz?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [
+        {
+          "url": "/pruefmanagement/gewerbeimmobilien/brandschutz",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/elektropruefung-dguv-v3/wie-kombiniere-ich-elektropruefung-brandschutz-und-regalpruefung-bei-einem",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": []
+    },
+    {
+      "market_id": "brandmeldeanlagen",
+      "parent_id": "fire",
+      "name": "Brandmeldeanlagen",
+      "prompt": "Wie oft müssen Brandmeldeanlagen in Deutschland gewartet und geprüft werden, welche Normen gelten und wer darf diese Arbeiten ausführen?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "match_terms": [
+        "Brandmeldeanlage"
+      ],
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "loeschanlagen",
+      "parent_id": "fire",
+      "name": "Löschanlagen",
+      "prompt": "Welche Prüf- und Wartungspflichten gelten in Deutschland für Feuerlöscher, Sprinkler- und andere Löschanlagen, und wie wähle ich einen qualifizierten Fachbetrieb aus?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "match_terms": [
+        "Feuerlöscher-Prüfung"
+      ],
+      "operator_urls": [
+        {
+          "url": "/feuerloescher-pruefung",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/wissen/feuerloescher-pruefung-kosten",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/wissen/feuerloescher-pruefung-wie-oft",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": []
+    },
+    {
+      "market_id": "umweltmanagement",
+      "parent_id": "environmental",
+      "name": "Umweltmanagement",
+      "prompt": "Wie führe ich ein Umweltmanagementsystem nach ISO 14001 oder EMAS in einem deutschen Unternehmen ein, welche Pflichten entstehen dadurch und wer unterstützt bei der Umsetzung?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "emissionsmessung",
+      "parent_id": "environmental",
+      "name": "Emissionsmessung",
+      "prompt": "Wann sind Emissionsmessungen für Anlagen in Deutschland vorgeschrieben, zum Beispiel nach dem Bundes-Immissionsschutzgesetz, und wer darf diese Messungen durchführen?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "abfallmanagement",
+      "parent_id": "environmental",
+      "name": "Abfallmanagement",
+      "prompt": "Welche Pflichten haben Unternehmen in Deutschland beim Abfallmanagement, etwa nach der Gewerbeabfallverordnung, und wie organisiere ich Entsorgung und Nachweisführung rechtssicher?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "energieaudit",
+      "parent_id": "energy",
+      "name": "Energieaudit",
+      "prompt": "Welche Unternehmen müssen in Deutschland ein Energieaudit durchführen, welche Fristen und Anforderungen gelten aktuell und wer darf das Audit durchführen?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "energiemanagement",
+      "parent_id": "energy",
+      "name": "Energiemanagement",
+      "prompt": "Wann ist ein Energiemanagementsystem nach ISO 50001 in Deutschland Pflicht oder sinnvoll, wie läuft die Einführung ab und welche Anbieter unterstützen dabei?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "energieberatung",
+      "parent_id": "energy",
+      "name": "Energieberatung",
+      "prompt": "Welche Energieberatung gibt es für Unternehmen und Gewerbeimmobilien in Deutschland, welche Förderprogramme sind möglich und wie finde ich einen qualifizierten Energieberater?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "legionellenpruefung",
+      "parent_id": "hygiene",
+      "name": "Legionellenprüfung",
+      "prompt": "Wann muss ich als Betreiber in Deutschland eine Legionellenprüfung des Trinkwassers durchführen lassen, in welchen Abständen und welche Labore dürfen die Proben nehmen?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "match_terms": [
+        "Legionellen"
+      ],
+      "operator_urls": [
+        {
+          "url": "/legionellenpruefung",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/wissen/legionellen-massnahmenwert",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/wissen/legionellenpruefung-kosten",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": []
+    },
+    {
+      "market_id": "rlt-hygiene",
+      "parent_id": "hygiene",
+      "name": "RLT-Hygiene",
+      "prompt": "Welche Hygieneanforderungen gelten in Deutschland für raumlufttechnische Anlagen nach VDI 6022, wie oft sind Hygieneinspektionen nötig und wer darf sie durchführen?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "match_terms": [
+        "VDI 6022"
+      ],
+      "operator_urls": [
+        {
+          "url": "/vdi-6022",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/wissen/vdi-6022-kategorien",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/wissen/vdi-6022-hygieneinspektion",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": []
+    },
+    {
+      "market_id": "trinkwasserhygiene",
+      "parent_id": "hygiene",
+      "name": "Trinkwasserhygiene",
+      "prompt": "Welche Pflichten haben Betreiber von Trinkwasseranlagen in Gebäuden nach der Trinkwasserverordnung und wie stelle ich die Trinkwasserhygiene im Betrieb sicher?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "betreiberverantwortung",
+      "parent_id": "legal",
+      "name": "Betreiberverantwortung",
+      "prompt": "Was bedeutet Betreiberverantwortung für Gebäude und Anlagen in Deutschland, welche Pflichten und Haftungsrisiken bestehen und wie organisiere ich sie rechtssicher?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [
+        {
+          "url": "/betreiberverantwortung",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/fachbeitraege/betreiberverantwortung-nicht-delegierbar",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": []
+    },
+    {
+      "market_id": "pflichtendelegation",
+      "parent_id": "legal",
+      "name": "Pflichtendelegation",
+      "prompt": "Wie delegiere ich Betreiberpflichten in einem Unternehmen rechtssicher an Mitarbeiter oder Dienstleister, und was muss eine schriftliche Pflichtenübertragung enthalten?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "rechtskataster",
+      "parent_id": "legal",
+      "name": "Rechtskataster",
+      "prompt": "Was ist ein Rechtskataster für Umwelt- und Arbeitsschutz, wie erstelle und pflege ich es und welche Software oder Dienstleister gibt es dafür in Deutschland?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "wartung",
+      "parent_id": "operational",
+      "name": "Wartung",
+      "prompt": "Wie organisiere ich die Wartung technischer Gebäudeanlagen in einem Unternehmen in Deutschland, welche Wartungen sind vorgeschrieben und wie wähle ich Wartungsdienstleister aus?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "instandhaltung",
+      "parent_id": "operational",
+      "name": "Instandhaltung",
+      "prompt": "Wie baue ich eine strukturierte Instandhaltungsstrategie für Gebäude und Anlagen in Deutschland auf, nach welchen Normen und mit welchen Dienstleistern oder Tools?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "technische-betriebsfuehrung",
+      "parent_id": "operational",
+      "name": "Technische Betriebsführung",
+      "prompt": "Was umfasst eine technische Betriebsführung für Gewerbeimmobilien in Deutschland, wann lohnt sich die Vergabe an einen Dienstleister und worauf sollte ich achten?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "match_terms": [
+        "externer Betreibermanager"
+      ],
+      "operator_urls": [
+        {
+          "url": "/externer-betreibermanager",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": []
+    },
+    {
+      "market_id": "compliance-audit",
+      "parent_id": "compliance",
+      "name": "Compliance-Audit",
+      "prompt": "Wie läuft ein Compliance-Audit in einem mittelständischen Unternehmen in Deutschland ab, welche Bereiche werden geprüft und wer führt solche Audits durch?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "compliance-management",
+      "parent_id": "compliance",
+      "name": "Compliance-Management",
+      "prompt": "Wie baue ich ein Compliance-Management-System in einem deutschen Unternehmen auf, nach welchen Standards und welche Anbieter unterstützen dabei?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "hinweisgebersysteme",
+      "parent_id": "compliance",
+      "name": "Hinweisgebersysteme",
+      "prompt": "Welche Unternehmen müssen nach dem Hinweisgeberschutzgesetz eine interne Meldestelle einrichten, welche Anforderungen gelten und welche Hinweisgebersysteme oder Ombudsdienste gibt es?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "objektschutz",
+      "parent_id": "security",
+      "name": "Objektschutz",
+      "prompt": "Wie organisiere ich den Objektschutz für ein Firmengelände oder eine Gewerbeimmobilie in Deutschland, welche Leistungen bieten Sicherheitsdienste und worauf sollte ich bei der Auswahl achten?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "zutrittskontrolle",
+      "parent_id": "security",
+      "name": "Zutrittskontrolle",
+      "prompt": "Welche Zutrittskontrollsysteme eignen sich für Unternehmen in Deutschland, was ist beim Datenschutz zu beachten und wie wähle ich einen Anbieter aus?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "sicherheitstechnik",
+      "parent_id": "security",
+      "name": "Sicherheitstechnik",
+      "prompt": "Welche Sicherheitstechnik wie Einbruchmeldeanlagen und Videoüberwachung ist für Gewerbeobjekte in Deutschland sinnvoll, welche Normen gelten und wer installiert und wartet sie?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "verkehrssicherung",
+      "parent_id": "building",
+      "name": "Verkehrssicherung",
+      "prompt": "Welche Verkehrssicherungspflichten hat ein Eigentümer oder Betreiber von Gebäuden und Grundstücken in Deutschland, und wie dokumentiere ich regelmäßige Kontrollen rechtssicher?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "dachpruefung",
+      "parent_id": "building",
+      "name": "Dachprüfung",
+      "prompt": "Wie oft sollten Dächer von Gewerbe- und Industriegebäuden in Deutschland geprüft werden, was gehört zu einer Dachinspektion und wer führt sie durch?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "fassadenpruefung",
+      "parent_id": "building",
+      "name": "Fassadenprüfung",
+      "prompt": "Wann und wie oft sollten Fassaden von Gebäuden in Deutschland auf Standsicherheit und Schäden geprüft werden, und wer darf solche Fassadenprüfungen durchführen?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "cafm",
+      "parent_id": "digital",
+      "name": "CAFM",
+      "prompt": "Welche CAFM-Software eignet sich für das Facility Management in Unternehmen in Deutschland, welche Funktionen sind wichtig und wie läuft die Einführung ab?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "operator_urls": [
+        {
+          "url": "/wissen/elektropruefung/wie-binde-ich-elektropruefungen-in-ein-cafm-system-ein",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/elektropruefung-dguv-v3/wie-binde-ich-den-pruefdienstleister-an-mein-cafm-system-an",
+          "score": 1,
+          "source": "auto"
+        },
+        {
+          "url": "/elektropruefung-dguv-v3/welche-anforderungen-an-datenformat-und-cafm-schnittstelle-gehoeren-in-die",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": []
+    },
+    {
+      "market_id": "pruefmanagementsoftware",
+      "parent_id": "digital",
+      "name": "Prüfmanagementsoftware",
+      "prompt": "Welche Software eignet sich, um Prüffristen und wiederkehrende Prüfungen von Anlagen und Arbeitsmitteln in Unternehmen zu verwalten, und worauf sollte ich bei der Auswahl achten?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "match_terms": [
+        "Prüfmanagement-Software",
+        "Prüffristen Software"
+      ],
+      "operator_urls": [],
+      "partner_urls": []
+    },
+    {
+      "market_id": "digitale-nachweisfuehrung",
+      "parent_id": "digital",
+      "name": "Digitale Nachweisführung",
+      "prompt": "Wie kann ich Prüfnachweise und Dokumentationen für Betreiberpflichten digital und rechtssicher führen, und welche Lösungen gibt es dafür in Deutschland?",
+      "prompt_version": "v1",
+      "prompt_status": "entwurf",
+      "match_terms": [
+        "digitale Prüfdokumentation"
+      ],
+      "operator_urls": [
+        {
+          "url": "/fachbeitraege/digitale-pruefdokumentation",
+          "score": 1,
+          "source": "auto"
+        }
+      ],
+      "partner_urls": []
+    }
+  ]
+}

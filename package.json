@@ -18,7 +18,14 @@
     "partner:report": "node --experimental-strip-types --no-warnings scripts/partner-report.mjs",
     "partner:xlsx": "python3 scripts/partner-csv-to-xlsx.py",
     "db:migrate": "node scripts/db-migrate.mjs",
-    "db:check": "node scripts/db-migrate.mjs --check"
+    "db:check": "node scripts/db-migrate.mjs --check",
+    "mi:validate": "node --experimental-strip-types --no-warnings scripts/mi/validate.mjs",
+    "mi:measure": "node --experimental-strip-types --no-warnings scripts/mi/measure.mjs",
+    "mi:analyze": "node --experimental-strip-types --no-warnings scripts/mi/analyze.mjs",
+    "mi:seo": "node --experimental-strip-types --no-warnings scripts/mi/seo.mjs",
+    "mi:gaps": "node --experimental-strip-types --no-warnings scripts/mi/gaps.mjs",
+    "mi:models": "node --experimental-strip-types --no-warnings scripts/mi/models.mjs",
+    "mi:prefill-urls": "node --experimental-strip-types --no-warnings scripts/mi/prefill-urls.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.1",

@@ -48,7 +48,7 @@ export default async function AdminPartner({ searchParams }: { searchParams: SP 
     <main className="section page-width">
       <h1>Prüfpartner-Bewerbungen</h1>
       <p>
-        <Link href="/admin/leads">Leads</Link> · <a href={`/admin/partner/export${qs ? `?${qs}` : ""}`}>CSV-Export (aktueller Filter)</a>
+        <Link href="/admin/leads">Leads</Link> · <Link href="/admin/market-intelligence">Market Intelligence</Link> · <a href={`/admin/partner/export${qs ? `?${qs}` : ""}`}>CSV-Export (aktueller Filter)</a>
       </p>
       <p className="muted-note">
         Eine Registrierung ist keine Freigabe: Qualifikationen sind Selbstauskunft und werden vor jeder Beauftragung geprüft. „Aktiv“ nur über

@@ -1,0 +1,35 @@
+{
+  "target_domain": "betreibermanager.de",
+  "brand_aliases": [
+    "betreibermanager",
+    "betreibermanager.de"
+  ],
+  "model_name": "gpt-6.2-sol",
+  "web_search": true,
+  "force_web_search": true,
+  "web_search_country_iso_code": "DE",
+  "max_output_tokens": 2048,
+  "repetitions": 3,
+  "system_message": "Du bist ein hilfreicher Assistent, der sachliche, präzise und verlässliche Antworten auf Nutzerfragen gibt.",
+  "config_version": "2026-12-v1",
+  "concurrency": 4,
+  "max_retries": 2,
+  "budget_usd_per_run": 10,
+  "target_citation_rate": 0.3,
+  "target_mention_rate": 0.3,
+  "timeout_ms": 150000,
+  "seo": {
+    "location_code": 2276,
+    "language_code": "de",
+    "ranked_keywords_limit": 1000
+  },
+  "cost_estimates_usd": {
+    "_hinweis": "Nur für Dry-Run-Schätzungen. Annahmen, gegen die DataForSEO-Preisliste prüfen. Sobald echte Läufe vorliegen, schätzt measure.mjs mit dem gemessenen Durchschnitt.",
+    "llm_response_per_call": 0.05,
+    "ranked_keywords_per_task": 0.01,
+    "ranked_keywords_per_item": 0.0001,
+    "domain_rank_overview_per_task": 0.0101,
+    "search_volume_per_task": 0.05
+  },
+  "url_match_threshold": 0.6
+}

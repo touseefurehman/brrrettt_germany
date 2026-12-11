@@ -40,6 +40,10 @@ Die Website versendet E-Mails ausschließlich über Web3Forms, immer aus dem Bro
 - **Bereinigung** (`/api/cron/cleanup`, täglich, `CRON_SECRET`): Prüfpartner-Bewerbungen `PARTNER_RETENTION_DAYS` (Standard 365) nach dem letzten Statuswechsel, „aktiv“ nie; Nullmessungs-Anfragen im Status „neu“ 30 Tage nach Bereitstellung des Befunds. Lokal simuliert `?days=<n>` die Zeit.
 - Kopien der Benachrichtigungen im Postfach und im Web3Forms-Konto löscht Henryk selbst nach derselben Frist.
 
+## Market Intelligence
+
+Monatliche Messung der KI-Sichtbarkeit (ChatGPT mit Websuche über DataForSEO) in 36 Teilmärkten. Dazu das interne Dashboard `/admin/market-intelligence` und Partner-Marktprofile (`/vorschau/markt/<id>?token=…`). Kostenpflichtige Aufrufe gibt es nur nach Freigabe (`MI_FULL_RUN_APPROVED`). Messdaten liegen ausschließlich in Neon, nie im Repo. Kennzahlen, Befehle und Workflow: [docs/market-intelligence.md](docs/market-intelligence.md).
+
 ## Domain
 
 In Vercel unter Settings → Domains `www.betreibermanager.de` als Primary (Production) und `betreibermanager.de` als 308-Weiterleitung auf www eintragen. Die Weiterleitung übernimmt allein Vercel – keine Host-Weiterleitung in `next.config.ts` anlegen, sonst entsteht eine Redirect-Schleife. `site.url` in `lib/site.ts` muss auf dieselbe Primärdomain zeigen. `*.vercel.app` wird per `X-Robots-Tag: noindex` gesperrt (`next.config.ts`). Nach dem Launch Sitemap (`/sitemap.xml`) in Google Search Console und Bing Webmaster Tools einreichen.

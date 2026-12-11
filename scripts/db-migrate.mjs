@@ -29,7 +29,7 @@ try {
     console.error(`Fehlend: ${missing.join(", ")}`);
     process.exit(1);
   }
-  console.log("Prüfung OK: alle 4 Tabellen vorhanden.");
+  console.log(`Prüfung OK: alle ${TABLES.length} Tabellen vorhanden.`);
 } catch (err) {
   console.error("Fehler:", (err instanceof Error ? err.message : String(err)).replace(/postgres(ql)?:\/\/\S+/gi, "[verbindung]"));
   process.exit(1);

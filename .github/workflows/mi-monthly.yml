@@ -1,0 +1,81 @@
+# Monatliche Market-Intelligence-Messung (DataForSEO → Neon). Öffentliches Repo, öffentliche Logs:
+# Skripte geben in CI nur Zähler und Status aus (keine Domains, Antworttexte, Kosten, Secrets). Kein Commit, keine Artefakte.
+# Solange die Repo-Variable MI_FULL_RUN_APPROVED nicht "true" ist, macht der geplante Lauf nur einen Dry-Run.
+name: MI monatlich
+
+on:
+  schedule:
+    - cron: "0 6 9 * *"
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "Zeitraum JJJJ-MM (leer = aktueller Monat)"
+        required: false
+      markets:
+        description: "market_ids, kommagetrennt (leer = alle)"
+        required: false
+      limit:
+        description: "höchstens n Aufrufe (leer = ohne Grenze)"
+        required: false
+      dry_run:
+        description: "nur planen, keine Aufrufe"
+        type: boolean
+        default: true
+
+concurrency:
+  group: mi-monthly
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+      DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      MI_FULL_RUN_APPROVED: ${{ vars.MI_FULL_RUN_APPROVED }}
+      MI_ALLOW_DRAFT_PROMPTS: ${{ vars.MI_ALLOW_DRAFT_PROMPTS }}
+      MI_FASTTRACK_MARKETS: ${{ vars.MI_FASTTRACK_MARKETS }}
+      MI_BUDGET_USD: ${{ vars.MI_BUDGET_USD }}
+      IN_PERIOD: ${{ inputs.period }}
+      IN_MARKETS: ${{ inputs.markets }}
+      IN_LIMIT: ${{ inputs.limit }}
+      IN_DRY_RUN: ${{ inputs.dry_run }}
+      EVENT: ${{ github.event_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund --loglevel=error
+      - run: npm run -s mi:validate
+      - name: Messen
+        id: measure
+        run: |
+          set -euo pipefail
+          PERIOD="${IN_PERIOD:-$(date -u +%Y-%m)}"
+          if ! [[ "$PERIOD" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]]; then echo "Ungültiger Zeitraum."; exit 1; fi
+          echo "period=$PERIOD" >> "$GITHUB_OUTPUT"
+          ARGS=(--period "$PERIOD")
+          if [[ -n "${IN_MARKETS:-}" ]]; then
+            if ! [[ "$IN_MARKETS" =~ ^[a-z0-9,-]+$ ]]; then echo "Ungültige Märkte."; exit 1; fi
+            ARGS+=(--markets "$IN_MARKETS")
+          fi
+          if [[ -n "${IN_LIMIT:-}" ]]; then
+            if ! [[ "$IN_LIMIT" =~ ^[0-9]+$ ]]; then echo "Ungültiges Limit."; exit 1; fi
+            ARGS+=(--limit "$IN_LIMIT")
+          fi
+          DRY=false
+          if [[ "$EVENT" == "schedule" && "${MI_FULL_RUN_APPROVED:-}" != "true" ]]; then DRY=true; fi
+          if [[ "$EVENT" == "workflow_dispatch" && "${IN_DRY_RUN:-true}" == "true" ]]; then DRY=true; fi
+          if [[ "$DRY" == "true" ]]; then ARGS+=(--dry-run); echo "Modus: Dry-Run"; else echo "Modus: Messung"; fi
+          echo "dry=$DRY" >> "$GITHUB_OUTPUT"
+          npm run -s mi:measure -- "${ARGS[@]}"
+      - name: Auswerten
+        if: always() && steps.measure.outputs.dry == 'false'
+        run: npm run -s mi:analyze -- --period "${{ steps.measure.outputs.period }}"
